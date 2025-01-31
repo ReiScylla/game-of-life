@@ -1,0 +1,26 @@
+services:
+  build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USERNAME: ${USER}
+        GITLAB_API_TOKEN: ${GAME_OF_LIFE_API_TOKEN}
+    network_mode: host
+    privileged: true
+    volumes:
+      - ..:/workspace:cached
+      - ${HOME}/.Xauthority:/home/${USER}/.Xauthority
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=${DISPLAY}
+      # - NVIDIA_VISIBLE_DEVICES=all
+      # - NVIDIA_DRIVER_CAPABILITIES=all
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [ gpu ]
+    command: sleep infinity

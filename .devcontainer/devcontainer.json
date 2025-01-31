@@ -1,0 +1,27 @@
+{
+  "name": "GCC Build",
+  "dockerComposeFile": [
+    "docker-compose.yaml"
+  ],
+  "workspaceFolder": "/workspace",
+  "service": "build",
+  "shutdownAction": "stopCompose",
+  "containerUser": "${localEnv:USER}",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "kylinideteam.cmake-intellisence",
+        "matepek.vscode-catch2-test-adapter",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cpptools",
+        "seatonjiang.gitmoji-vscode",
+        "streetsidesoftware.code-spell-checker",
+        "twxs.cmake",
+        "vadimcn.vscode-lldb",
+        "xaver.clang-format"
+      ]
+    }
+  }
+}
