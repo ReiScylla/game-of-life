@@ -11,6 +11,8 @@ A recreation of Conway's Game of Life. See https://en.wikipedia.org/wiki/Conway%
 ### Compiling
 This project utilizes a devcontainer for the build environment. See the VSCode plugin "ms-vscode-remote.remote-containers" and https://code.visualstudio.com/docs/devcontainers/containers on how to set up the environment in VSCode. 
 
+This project utilizes NuGet to cache vcpkg dependencies and assumes the existence of an environment file with the path, "*.devcontainer/.env*", that fills in the environment variable, "*GAME_OF_LIFE_API_TOKEN*".
+
 ### Future ideas
 
 ## References
