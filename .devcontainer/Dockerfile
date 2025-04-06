@@ -23,19 +23,16 @@ RUN apt update && \
     unzip \
     zip \
     python3-jinja2 \
-    # build-essential git make \
-    # mesa-utils \
-    # lshw \
-    libxext6 \
-    libvulkan1 \
-    libvulkan-dev \
-    vulkan-tools \
-    # pciutils \
-    # libxi-dev \
-
-    libibus-1.0-dev \
-    autoconf automake libtool pkg-config \
-    x11proto-core-dev
+    libxrandr-dev \
+    libxcursor-dev \
+    libxi-dev \
+    libudev-dev \
+    libfreetype-dev \
+    libflac-dev \
+    libvorbis-dev \
+    libgl1-mesa-dev \
+    libegl1-mesa-dev \
+    libfreetype-dev
 
 # libxrandr-dev
 

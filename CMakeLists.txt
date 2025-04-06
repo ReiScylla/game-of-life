@@ -11,4 +11,3 @@ target_include_directories(game-of-life-common INTERFACE
 )
 
 add_subdirectory(src)
-add_subdirectory(libs/Reverie)

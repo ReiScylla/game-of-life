@@ -1,4 +1,6 @@
-find_package(SDL3 REQUIRED CONFIG REQUIRED COMPONENTS SDL3-static)
+
+set(SFML_STATIC_LIBRARIES TRUE)
+find_package(SFML 3 REQUIRED COMPONENTS Graphics)
 
 add_executable(game-of-life-runner)
 
@@ -9,7 +11,9 @@ target_sources(game-of-life-runner
 
 target_link_libraries(game-of-life-runner
   PRIVATE
-  SDL3::SDL3
+  SFML::Graphics
   gol::common
-  reverie::reverie
+  gol::grid
 )
+
+add_subdirectory(grid)
