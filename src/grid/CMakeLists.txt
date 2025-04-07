@@ -6,3 +6,7 @@ target_sources(game-of-life-grid PRIVATE
   data.h
   renderProperties.h
 )
+
+target_link_libraries(game-of-life-grid PRIVATE
+  gol::common
+)

@@ -5,7 +5,7 @@
 
 int main() {
 
-  gol::Grid::Data<512, 512> grid{};
+  gol::grid::Data<512, 512> grid{};
   std::ignore = grid;
   auto window = sf::RenderWindow(sf::VideoMode({800u, 600u}), "GameOfLife");
   window.setFramerateLimit(144);

@@ -1,6 +1,6 @@
 
-namespace gol::Grid {
+namespace gol::grid {
 struct RenderProperties {
   float cellSize{8};
 };
-} // namespace gol::Grid
+} // namespace gol::grid

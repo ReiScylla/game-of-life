@@ -1,9 +1,16 @@
 #include <vector>
 
-namespace gol::Grid {
+namespace gol::grid {
 
-template <unsigned int rows, unsigned int columns> struct Data {
-  std::array<std::array<bool, rows>, columns> cells{false};
+template <typename T>
+concept PositiveNumber = std::is_arithmetic_v<T> {
+  { a > 0 } -> std::convertible_to<bool>;
 };
 
-} // namespace gol::Grid
+template <PositiveNumber numRows, PositiveNumber numColumns> struct Data {
+  std::array<std::array<bool, numRows>, numColumns> cells{false};
+  const unsigned int rows = numRows;
+  const unsigned int columns = numColumns;
+};
+
+} // namespace gol::grid
