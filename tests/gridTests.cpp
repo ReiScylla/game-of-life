@@ -7,3 +7,10 @@ TEST(GridTests, NoSize) {
   EXPECT_EQ(grid.rows, 0);
   EXPECT_EQ(grid.columns, 0);
 }
+
+TEST(GridTests, Sized) {
+  gol::grid::Data<8, 16> grid{};
+
+  EXPECT_EQ(grid.rows, 8);
+  EXPECT_EQ(grid.columns, 16);
+}
