@@ -2,8 +2,10 @@
 #include <grid/renderProperties.h>
 
 namespace gol::renderer {
-class Window {
+class Renderer {
 public:
+  Renderer(unsigned int width, unsigned int height);
+
   void Draw(const gol::grid::Data& data,
             const gol::grid::RenderProperties renderProperties);
 
