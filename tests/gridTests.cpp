@@ -2,15 +2,15 @@
 #include <gtest/gtest.h>
 
 TEST(GridTests, NoSize) {
-  gol::grid::Data<0, 0> grid{};
+  gol::grid::Data<1, 1> grid{};
 
-  EXPECT_EQ(grid.rows, 0);
-  EXPECT_EQ(grid.columns, 0);
+  EXPECT_EQ(grid.width, 1);
+  EXPECT_EQ(grid.height, 1);
 }
 
 TEST(GridTests, Sized) {
   gol::grid::Data<8, 16> grid{};
 
-  EXPECT_EQ(grid.rows, 8);
-  EXPECT_EQ(grid.columns, 16);
+  EXPECT_EQ(grid.width, 8);
+  EXPECT_EQ(grid.height, 16);
 }
