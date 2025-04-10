@@ -8,13 +8,23 @@
 int main() {
 
   gol::grid::Data<64u, 32u> grid{};
-  std::ignore = grid;
+  auto oldGrid = grid;
   gol::grid::RenderProperties renderProperties{.cellSize = 24.0f};
 
   gol::renderer::Renderer renderer(grid, renderProperties);
 
-  renderer.registerAction(sf::Keyboard::Key::Space,
-                          []() { std::println("Test"); });
+  renderer.registerAction(sf::Keyboard::Key::Space, [&grid, &oldGrid]() {
+    gol::logic::Tick(grid, oldGrid);
+  });
+
+  renderer.registerAction(sf::Keyboard::Key::R, [&grid, &oldGrid]() {
+    for (auto& row : grid.cells) {
+      row.fill(false);
+    }
+    for (auto& row : oldGrid.cells) {
+      row.fill(false);
+    }
+  });
 
   renderer.registerClick([&grid, &renderProperties](const auto mousePosition) {
     const auto cellX =
