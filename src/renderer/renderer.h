@@ -63,7 +63,7 @@ private:
     // Handle horizontal lines.
     sf::RectangleShape rowLine({this->renderWidth, 1.0f});
     rowLine.setFillColor(sf::Color::White);
-    for (const auto index : std::views::counted(0u, grid.height)) {
+    for (auto index : std::ranges::iota_view{0u, grid.height}) {
       rowLine.setPosition(
           {0.0f, static_cast<float>(index) * renderProperties.cellSize});
       this->window.draw(rowLine);
@@ -72,7 +72,7 @@ private:
     // Handle vertical lines.
     sf::RectangleShape columnLine({1.0f, this->renderHeight});
     columnLine.setFillColor(sf::Color::White);
-    for (const auto index : std::views::counted(0u, grid.width)) {
+    for (auto index : std::ranges::iota_view(0u, grid.width)) {
       columnLine.setPosition(
           {static_cast<float>(index) * renderProperties.cellSize, 0.0f});
       this->window.draw(columnLine);
@@ -85,8 +85,8 @@ private:
     sf::RectangleShape cellShape(
         {renderProperties.cellSize, renderProperties.cellSize});
     cellShape.setFillColor(sf::Color::White);
-    for (const auto indexX : std::views::counted(0u, grid.width)) {
-      for (const auto indexY : std::views::counted(0u, grid.height)) {
+    for (auto indexX : std::ranges::iota_view{0u, grid.width}) {
+      for (auto indexY : std::ranges::iota_view{0u, grid.height}) {
         if (grid.cells.at(indexY).at(indexX) == true) {
           cellShape.setPosition(
               {static_cast<float>(indexX) * renderProperties.cellSize,

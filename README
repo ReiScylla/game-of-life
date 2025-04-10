@@ -18,7 +18,7 @@ This project utilizes NuGet to cache vcpkg dependencies and assumes the existenc
 * Use of *auto* in function header (C++20)
 * Concepts (C++20)
 * Use of views (C++20) with range-based for loops
-  * `for (const auto index : std::views::counted(0, count))` 
+  * `for (auto index : std::ranges::iota_view{start, end})` 
 
 ### Future ideas
 
