@@ -1,25 +1,30 @@
 #include <SFML/Graphics.hpp>
 #include <grid/data.h>
+#include <logic/tick.h>
 #include <optional>
 #include <print>
+#include <renderer/renderer.h>
 
 int main() {
 
-  gol::grid::Data<512, 512> grid{};
+  gol::grid::Data<64u, 32u> grid{};
   std::ignore = grid;
-  auto window = sf::RenderWindow(sf::VideoMode({800u, 600u}), "GameOfLife");
-  window.setFramerateLimit(144);
+  gol::grid::RenderProperties renderProperties{.cellSize = 24.0f};
 
-  while (window.isOpen()) {
-    while (const std::optional event = window.pollEvent()) {
-      if (event->is<sf::Event::Closed>()) {
-        window.close();
-      }
-    }
+  gol::renderer::Renderer renderer(grid, renderProperties);
 
-    window.clear();
-    window.display();
-  }
+  renderer.registerAction(sf::Keyboard::Key::Space,
+                          []() { std::println("Test"); });
+
+  renderer.registerClick([&grid, &renderProperties](const auto mousePosition) {
+    const auto cellX =
+        static_cast<unsigned int>(mousePosition.x / renderProperties.cellSize);
+    const auto cellY =
+        static_cast<unsigned int>(mousePosition.y / renderProperties.cellSize);
+    gol::grid::ToggleCell({cellX, cellY}, grid);
+  });
+
+  renderer.run(grid, renderProperties);
 
   return 0;
 }
