@@ -17,6 +17,8 @@ This project utilizes NuGet to cache vcpkg dependencies and assumes the existenc
 * Deeper use of generics/metaprogramming
 * Use of *auto* in function header (C++20)
 * Concepts (C++20)
+* Use of views (C++20) with range-based for loops
+  * `for (const auto index : std::views::counted(0, count))` 
 
 ### Future ideas
 
