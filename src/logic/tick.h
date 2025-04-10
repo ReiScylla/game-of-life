@@ -10,17 +10,28 @@ struct CellPosition {
   unsigned int x;
   unsigned int y;
 };
+namespace internal {
+struct Offset {
+  int x{};
+  int y{};
+};
+} // namespace internal
 
 inline unsigned int SumNeighbors(CellPosition&& position,
                                  const gol::grid::GridType auto& data) {
-  std::array<CellPosition, 8> offsets{{-1u, -1u}, {0u, -1u}, {1u, -1u},
-                                      {-1u, 0u},  {1u, 0u},  {-1u, 1u},
-                                      {0u, 1u},   {1u, 1u}};
+  constexpr std::array<internal::Offset, 8> offsets({{-1u, -1u},
+                                                     {0u, -1u},
+                                                     {1u, -1u},
+                                                     {-1u, 0u},
+                                                     {1u, 0u},
+                                                     {-1u, 1u},
+                                                     {0u, 1u},
+                                                     {1u, 1u}});
 
   auto sum = 0u;
   for (const auto& offset : offsets) {
-    const auto cellPositionX = position.x + offset.x;
-    const auto cellPositionY = position.y + offset.y;
+    const auto cellPositionX = position.x + static_cast<unsigned int>(offset.x);
+    const auto cellPositionY = position.y + static_cast<unsigned int>(offset.y);
     if (cellPositionX < data.width && cellPositionY < data.height) {
       if (data.cells.at(cellPositionY).at(cellPositionX)) {
         sum++;
@@ -37,12 +48,17 @@ inline unsigned int SumNeighbors(CellPosition&& position,
 /// @param dataPrevious Grid to move old data to.
 inline void Tick(gol::grid::GridType auto& data,
                  gol::grid::GridType auto& oldData) {
-  data.cells.swap(oldData);
+  data.cells.swap(oldData.cells);
 
   bool alive{};
-  for (const auto positionX : std::views::counted(0u, data.width)) {
-    for (const auto positionY : std::views::counted(0u, data.height)) {
+  for (const auto positionX : std::ranges::iota_view{0u, data.width}) {
+    for (const auto positionY : std::ranges::iota_view{0u, data.height}) {
       const auto sum = SumNeighbors({positionX, positionY}, oldData);
+      if (oldData.cells.at(positionY).at(positionX) == false) {
+        const auto shouldReproduce = sum == 3;
+        data.cells.at(positionY).at(positionX) = shouldReproduce;
+        continue;
+      }
       switch (sum) {
       case 0 ... 1:
         alive = false;
@@ -59,6 +75,7 @@ inline void Tick(gol::grid::GridType auto& data,
       default:
         break;
       }
+      data.cells.at(positionY).at(positionX) = alive;
     }
   }
 }
