@@ -25,6 +25,9 @@
       "hidden": true,
       "cacheVariables": {
         "CMAKE_CXX_FLAGS": "-Werror -Wall -Wextra"
+      },
+      "environment": {
+        "CMAKE_CXX_COMPILER": "/usr/bin/clang++-19"
       }
     },
     {
