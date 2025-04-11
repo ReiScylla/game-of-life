@@ -1,13 +1,6 @@
 # Game of Life
 A recreation of Conway's Game of Life. See https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life for further reading. 
 
-### Description
-
-### Visuals
-
-
-### Installation
-
 ### Compiling
 This project utilizes a devcontainer for the build environment. See the VSCode plugin "ms-vscode-remote.remote-containers" and https://code.visualstudio.com/docs/devcontainers/containers on how to set up the environment in VSCode. 
 
