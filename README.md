@@ -14,6 +14,8 @@ This project utilizes NuGet to cache vcpkg dependencies and assumes the existenc
   * `for (auto index : std::ranges::iota_view{start, end})` 
 
 ### Future ideas
+* Add gitlab pipeline to automatically run tests
+* Improve testing to include verifying states between simulation iterations
 
 ## References
 - https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life
